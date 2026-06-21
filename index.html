@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culture Mate</title>
+  <style>
+:root {
+  --bg: #f7f3ee;
+  --card: #ffffff;
+  --text: #1e1e1e;
+  --muted: #717171;
+  --line: #e7ded3;
+  --accent: #111111;
+  --soft: #efe5d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 243, 238, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 5vw;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #111;
+  color: #fff;
+  font-weight: 800;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 20px;
+}
+
+.brand p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 11px 16px;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.ghost, .navBtn {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.navBtn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.full {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.page {
+  width: min(1120px, 90vw);
+  margin: 32px auto 80px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.auth-page {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+}
+
+.auth-card, .panel, .hero, .card, .modal-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.04);
+}
+
+.auth-card {
+  width: min(720px, 100%);
+  padding: 36px;
+}
+
+.eyebrow {
+  color: #916a40;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.auth-card h2, .hero h2 {
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: #333;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  padding: 13px 14px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  grid-column: 1 / -1;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #111;
+}
+
+.hero {
+  padding: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 640px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.panel {
+  padding: 26px;
+  margin-bottom: 20px;
+}
+
+.narrow {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  background: var(--soft);
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.dark {
+  background: #111;
+  color: #fff;
+}
+
+.card h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.card-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.card-footer button {
+  flex: 1;
+}
+
+.profile-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: #111;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.42);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.modal-card {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 28px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  background: var(--soft);
+  font-size: 24px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.detail-item {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.detail-item strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.chat-box {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  margin-top: 16px;
+  background: #faf8f4;
+}
+
+.message {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff;
+  margin: 8px 0;
+  width: fit-content;
+  max-width: 80%;
+}
+
+.message.mine {
+  background: #111;
+  color: #fff;
+  margin-left: auto;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: #111;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  z-index: 30;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters, .cards, .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  textarea {
+    grid-column: auto;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">CM</span>
+      <div>
+        <h1>Culture Mate</h1>
+        <p>문화생활 동행 매칭 서비스</p>
+      </div>
+    </div>
+    <nav id="mainNav" class="hidden">
+      <button data-page="home" class="navBtn active">모집글</button>
+      <button data-page="write" class="navBtn">글쓰기</button>
+      <button data-page="schedule" class="navBtn">일정</button>
+      <button data-page="profile" class="navBtn">프로필</button>
+      <button id="logoutBtn" class="ghost">로그아웃</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="loginPage" class="page auth-page">
+      <div class="auth-card">
+        <p class="eyebrow">Culture Mate MVP</p>
+        <h2>취향이 맞는 사람과 문화생활을 함께해봐.</h2>
+        <p class="muted">이메일/아이디, 비밀번호, 닉네임, 나이대를 입력하면 프로토타입을 바로 사용할 수 있어.</p>
+
+        <div class="form-grid">
+          <label>이메일 또는 아이디
+            <input id="loginId" type="text" placeholder="예: jihun@example.com" />
+          </label>
+          <label>비밀번호
+            <input id="loginPw" type="password" placeholder="비밀번호 입력" />
+          </label>
+          <label>닉네임
+            <input id="nickname" type="text" placeholder="예: 지훈" />
+          </label>
+          <label>나이대
+            <select id="ageRange">
+              <option value="">선택</option>
+              <option>10대</option>
+              <option>20대</option>
+              <option>30대</option>
+              <option>40대 이상</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="startBtn" class="primary full">회원가입 / 로그인</button>
+      </div>
+    </section>
+
+    <section id="homePage" class="page hidden">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Find your culture mate</p>
+          <h2>영화, 공연, 전시를 함께 볼 동행자를 찾아봐.</h2>
+          <p>지역·날짜·카테고리 기준으로 모집글을 찾고, 참가 신청 후 채팅으로 약속을 조율할 수 있어.</p>
+        </div>
+        <button class="primary" data-page="write">모집글 작성</button>
+      </div>
+
+      <section class="panel">
+        <h3>모집글 검색</h3>
+        <div class="filters">
+          <select id="filterCategory">
+            <option value="">전체 카테고리</option>
+            <option>영화</option>
+            <option>공연</option>
+            <option>전시회</option>
+            <option>뮤지컬</option>
+            <option>미술관</option>
+          </select>
+          <select id="filterRegion">
+            <option value="">전체 지역</option>
+            <option>서울</option>
+            <option>경기</option>
+            <option>부산</option>
+            <option>대구</option>
+          </select>
+          <input id="filterDate" type="date" />
+          <select id="filterStatus">
+            <option value="">전체 상태</option>
+            <option value="모집 중">모집 중</option>
+            <option value="모집 완료">모집 완료</option>
+          </select>
+          <button id="resetFilter" class="ghost">초기화</button>
+        </div>
+      </section>
+
+      <section id="postList" class="cards"></section>
+    </section>
+
+    <section id="writePage" class="page hidden">
+      <section class="panel narrow">
+        <h2>동행 모집글 작성</h2>
+        <p class="muted">날짜, 장소, 모집 인원은 필수 입력 항목이야.</p>
+        <div class="form-grid">
+          <label>카테고리
+            <select id="postCategory">
+              <option>영화</option>
+              <option>공연</option>
+              <option>전시회</option>
+              <option>뮤지컬</option>
+              <option>미술관</option>
+            </select>
+          </label>
+          <label>지역
+            <select id="postRegion">
+              <option>서울</option>
+              <option>경기</option>
+              <option>부산</option>
+              <option>대구</option>
+            </select>
+          </label>
+          <label>제목
+            <input id="postTitle" type="text" placeholder="예: 이번 주말 전시회 같이 갈 사람" />
+          </label>
+          <label>날짜
+            <input id="postDate" type="date" />
+          </label>
+          <label>장소
+            <input id="postPlace" type="text" placeholder="예: 국립현대미술관 서울" />
+          </label>
+          <label>모집 인원
+            <input id="postPeople" type="number" min="1" value="1" />
+          </label>
+          <label>예상 비용
+            <input id="postCost" type="text" placeholder="예: 15,000원" />
+          </label>
+          <label>상세 설명
+            <textarea id="postDesc" rows="5" placeholder="원하는 동행 유형, 관람 계획 등을 적어줘."></textarea>
+          </label>
+        </div>
+        <button id="createPostBtn" class="primary full">게시글 등록</button>
+      </section>
+    </section>
+
+    <section id="schedulePage" class="page hidden">
+      <section class="panel">
+        <h2>내 일정</h2>
+        <p class="muted">참가 신청이 승인된 일정과 내가 만든 모집글을 확인할 수 있어.</p>
+        <div id="scheduleList" class="cards"></div>
+      </section>
+    </section>
+
+    <section id="profilePage" class="page hidden">
+      <section class="panel narrow">
+        <h2>프로필 설정</h2>
+        <div class="profile-box">
+          <div class="avatar" id="avatarText">지</div>
+          <div>
+            <h3 id="profileName">사용자</h3>
+            <p id="profileSub" class="muted">관심사와 선호 지역을 설정해줘.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>관심 분야
+            <select id="profileInterest">
+              <option>영화</option>
+              <option>공연</option>
+              <option>전시회</option>
+              <option>뮤지컬</option>
+              <option>미술관</option>
+            </select>
+          </label>
+          <label>선호 지역
+            <select id="profileRegion">
+              <option>서울</option>
+              <option>경기</option>
+              <option>부산</option>
+              <option>대구</option>
+            </select>
+          </label>
+          <label>자기소개
+            <textarea id="profileIntro" rows="4" placeholder="예: 독립영화와 전시회를 좋아합니다."></textarea>
+          </label>
+        </div>
+        <button id="saveProfileBtn" class="primary full">프로필 저장</button>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+const $ = (id) => document.getElementById(id);
+
+const state = {
+  user: JSON.parse(localStorage.getItem("cm_user")) || null,
+  posts: JSON.parse(localStorage.getItem("cm_posts")) || [
+    {
+      id: 1,
+      category: "전시회",
+      region: "서울",
+      title: "주말에 국립현대미술관 같이 갈 사람",
+      date: "2026-07-04",
+      place: "국립현대미술관 서울",
+      people: 2,
+      cost: "4,000원",
+      desc: "전시 보고 근처 카페에서 짧게 감상 이야기 나누면 좋겠어요.",
+      author: "민서",
+      status: "모집 중",
+      applicants: [],
+      approved: [],
+      messages: [
+        { from: "민서", text: "관심 있으면 신청해주세요!" }
+      ]
+    },
+    {
+      id: 2,
+      category: "영화",
+      region: "서울",
+      title: "독립영화 같이 보고 이야기할 분",
+      date: "2026-07-06",
+      place: "KU시네마트랩",
+      people: 1,
+      cost: "10,000원",
+      desc: "영화 보고 짧게 리뷰 이야기 나누고 싶습니다.",
+      author: "현우",
+      status: "모집 중",
+      applicants: [],
+      approved: [],
+      messages: []
+    },
+    {
+      id: 3,
+      category: "공연",
+      region: "경기",
+      title: "재즈 공연 동행 구해요",
+      date: "2026-07-12",
+      place: "수원 공연장",
+      people: 2,
+      cost: "30,000원",
+      desc: "공연 전후로 가볍게 이야기 나눌 분 구합니다.",
+      author: "서연",
+      status: "모집 중",
+      applicants: [],
+      approved: [],
+      messages: []
+    }
+  ]
+};
+
+function save() {
+  localStorage.setItem("cm_user", JSON.stringify(state.user));
+  localStorage.setItem("cm_posts", JSON.stringify(state.posts));
+}
+
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.remove("hidden");
+  setTimeout(() => $("toast").classList.add("hidden"), 1800);
+}
+
+function showPage(name) {
+  ["login", "home", "write", "schedule", "profile"].forEach(p => {
+    $(`${p}Page`).classList.toggle("hidden", p !== name);
+  });
+  document.querySelectorAll(".navBtn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === name);
+  });
+  if (name === "home") renderPosts();
+  if (name === "schedule") renderSchedule();
+  if (name === "profile") renderProfile();
+}
+
+function enterApp() {
+  $("mainNav").classList.remove("hidden");
+  showPage("home");
+}
+
+function renderPosts() {
+  const category = $("filterCategory").value;
+  const region = $("filterRegion").value;
+  const date = $("filterDate").value;
+  const status = $("filterStatus").value;
+
+  const filtered = state.posts.filter(post => {
+    return (!category || post.category === category)
+      && (!region || post.region === region)
+      && (!date || post.date === date)
+      && (!status || post.status === status);
+  });
+
+  $("postList").innerHTML = filtered.length ? filtered.map(post => postCard(post)).join("") : `<p class="muted">조건에 맞는 모집글이 없어.</p>`;
+}
+
+function postCard(post) {
+  const applied = post.applicants.includes(state.user.nickname);
+  const approved = post.approved.includes(state.user.nickname);
+  const mine = post.author === state.user.nickname;
+  return `
+    <article class="card">
+      <div class="badges">
+        <span class="badge dark">${post.category}</span>
+        <span class="badge">${post.region}</span>
+        <span class="badge">${post.status}</span>
+      </div>
+      <h3>${post.title}</h3>
+      <p>${post.date} · ${post.place}</p>
+      <p>${post.desc}</p>
+      <div class="card-footer">
+        <button class="ghost" onclick="openDetail(${post.id})">상세 보기</button>
+        ${
+          mine ? `<button class="primary" onclick="openManage(${post.id})">신청자 관리</button>`
+          : approved ? `<button class="primary" onclick="openChat(${post.id})">채팅</button>`
+          : applied ? `<button class="ghost">신청 대기</button>`
+          : post.status === "모집 중" ? `<button class="primary" onclick="applyPost(${post.id})">참가 신청</button>`
+          : `<button class="ghost">모집 완료</button>`
+        }
+      </div>
+    </article>
+  `;
+}
+
+function openDetail(id) {
+  const post = state.posts.find(p => p.id === id);
+  $("modalContent").innerHTML = `
+    <p class="eyebrow">${post.category}</p>
+    <h2>${post.title}</h2>
+    <p class="muted">${post.desc}</p>
+    <div class="detail-grid">
+      <div class="detail-item"><strong>날짜</strong>${post.date}</div>
+      <div class="detail-item"><strong>장소</strong>${post.place}</div>
+      <div class="detail-item"><strong>지역</strong>${post.region}</div>
+      <div class="detail-item"><strong>모집 인원</strong>${post.people}명</div>
+      <div class="detail-item"><strong>예상 비용</strong>${post.cost || "미정"}</div>
+      <div class="detail-item"><strong>작성자</strong>${post.author}</div>
+    </div>
+    <button class="primary full" onclick="applyPost(${post.id})">참가 신청</button>
+  `;
+  $("modal").classList.remove("hidden");
+}
+
+function applyPost(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (post.author === state.user.nickname) return toast("내가 작성한 글에는 신청할 수 없어.");
+  if (post.status !== "모집 중") return toast("모집이 완료된 글이야.");
+  if (!post.applicants.includes(state.user.nickname) && !post.approved.includes(state.user.nickname)) {
+    post.applicants.push(state.user.nickname);
+    save();
+    renderPosts();
+    toast("참가 신청이 완료됐어.");
+  } else {
+    toast("이미 신청했거나 승인된 글이야.");
+  }
+}
+
+function openManage(id) {
+  const post = state.posts.find(p => p.id === id);
+  const applicantList = post.applicants.length
+    ? post.applicants.map(name => `
+        <div class="detail-item">
+          <strong>${name}</strong>
+          <span class="muted">프로필: ${state.user.interest || "관심사 미설정"} · ${state.user.region || "지역 미설정"}</span>
+          <button class="primary full" onclick="approveApplicant(${post.id}, '${name}')">승인</button>
+        </div>
+      `).join("")
+    : `<p class="muted">아직 신청자가 없어. 테스트하려면 다른 모집글에 신청해봐.</p>`;
+
+  $("modalContent").innerHTML = `
+    <h2>신청자 관리</h2>
+    <p class="muted">${post.title}</p>
+    <div class="detail-grid">${applicantList}</div>
+  `;
+  $("modal").classList.remove("hidden");
+}
+
+function approveApplicant(postId, name) {
+  const post = state.posts.find(p => p.id === postId);
+  post.applicants = post.applicants.filter(a => a !== name);
+  if (!post.approved.includes(name)) post.approved.push(name);
+  if (post.approved.length >= Number(post.people)) post.status = "모집 완료";
+  post.messages.push({ from: post.author, text: `${name}님 참가가 승인되었습니다.` });
+  save();
+  renderPosts();
+  openManage(postId);
+  toast("참가 신청을 승인했어.");
+}
+
+function openChat(id) {
+  const post = state.posts.find(p => p.id === id);
+  $("modalContent").innerHTML = chatTemplate(post);
+  $("modal").classList.remove("hidden");
+}
+
+function chatTemplate(post) {
+  return `
+    <h2>채팅방</h2>
+    <p class="muted">${post.title}</p>
+    <div class="chat-box" id="chatMessages">
+      ${post.messages.map(m => `<div class="message ${m.from === state.user.nickname ? "mine" : ""}"><strong>${m.from}</strong><br>${m.text}</div>`).join("") || `<p class="muted">아직 메시지가 없어.</p>`}
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="메시지를 입력해줘." />
+      <button class="primary" onclick="sendMessage(${post.id})">전송</button>
+    </div>
+  `;
+}
+
+function sendMessage(id) {
+  const input = $("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  const post = state.posts.find(p => p.id === id);
+  post.messages.push({ from: state.user.nickname, text });
+  input.value = "";
+  save();
+  $("modalContent").innerHTML = chatTemplate(post);
+}
+
+function renderSchedule() {
+  const related = state.posts.filter(post =>
+    post.author === state.user.nickname || post.approved.includes(state.user.nickname)
+  );
+
+  $("scheduleList").innerHTML = related.length ? related.map(post => `
+    <article class="card">
+      <div class="badges">
+        <span class="badge dark">${post.category}</span>
+        <span class="badge">${post.status}</span>
+      </div>
+      <h3>${post.title}</h3>
+      <p>${post.date} · ${post.place}</p>
+      <p>참가자: ${post.approved.length ? post.approved.join(", ") : "아직 확정 참가자 없음"}</p>
+      <button class="ghost" onclick="openDetail(${post.id})">일정 상세 보기</button>
+    </article>
+  `).join("") : `<p class="muted">확정된 일정이 아직 없어.</p>`;
+}
+
+function renderProfile() {
+  $("profileName").textContent = state.user.nickname;
+  $("avatarText").textContent = state.user.nickname.slice(0, 1);
+  $("profileSub").textContent = `${state.user.ageRange || "나이대 미설정"} · ${state.user.interest || "관심 분야 미설정"} · ${state.user.region || "선호 지역 미설정"}`;
+  $("profileInterest").value = state.user.interest || "영화";
+  $("profileRegion").value = state.user.region || "서울";
+  $("profileIntro").value = state.user.intro || "";
+}
+
+$("startBtn").addEventListener("click", () => {
+  const loginId = $("loginId").value.trim();
+  const loginPw = $("loginPw").value.trim();
+  const nickname = $("nickname").value.trim();
+  const ageRange = $("ageRange").value;
+
+  if (!loginId || !loginPw || !nickname || !ageRange) {
+    toast("아이디, 비밀번호, 닉네임, 나이대를 모두 입력해줘.");
+    return;
+  }
+
+  state.user = {
+    loginId,
+    nickname,
+    ageRange,
+    interest: "영화",
+    region: "서울",
+    intro: ""
+  };
+
+  save();
+  enterApp();
+  toast("로그인 완료!");
+});
+
+$("logoutBtn").addEventListener("click", () => {
+  state.user = null;
+  localStorage.removeItem("cm_user");
+  $("mainNav").classList.add("hidden");
+  showPage("login");
+});
+
+document.querySelectorAll("[data-page]").forEach(el => {
+  el.addEventListener("click", () => showPage(el.dataset.page));
+});
+
+document.querySelectorAll(".navBtn").forEach(el => {
+  el.addEventListener("click", () => showPage(el.dataset.page));
+});
+
+["filterCategory", "filterRegion", "filterDate", "filterStatus"].forEach(id => {
+  $(id).addEventListener("change", renderPosts);
+});
+
+$("resetFilter").addEventListener("click", () => {
+  $("filterCategory").value = "";
+  $("filterRegion").value = "";
+  $("filterDate").value = "";
+  $("filterStatus").value = "";
+  renderPosts();
+});
+
+$("createPostBtn").addEventListener("click", () => {
+  const title = $("postTitle").value.trim();
+  const date = $("postDate").value;
+  const place = $("postPlace").value.trim();
+  const people = $("postPeople").value;
+  const category = $("postCategory").value;
+  const region = $("postRegion").value;
+  const cost = $("postCost").value.trim();
+  const desc = $("postDesc").value.trim();
+
+  if (!title || !date || !place || !people) {
+    toast("제목, 날짜, 장소, 모집 인원은 필수야.");
+    return;
+  }
+
+  state.posts.unshift({
+    id: Date.now(),
+    category,
+    region,
+    title,
+    date,
+    place,
+    people: Number(people),
+    cost,
+    desc,
+    author: state.user.nickname,
+    status: "모집 중",
+    applicants: [],
+    approved: [],
+    messages: []
+  });
+
+  save();
+  ["postTitle", "postDate", "postPlace", "postPeople", "postCost", "postDesc"].forEach(id => $(id).value = "");
+  $("postPeople").value = 1;
+  showPage("home");
+  toast("게시글이 등록됐어.");
+});
+
+$("saveProfileBtn").addEventListener("click", () => {
+  state.user.interest = $("profileInterest").value;
+  state.user.region = $("profileRegion").value;
+  state.user.intro = $("profileIntro").value.trim();
+  save();
+  renderProfile();
+  toast("프로필이 저장됐어.");
+});
+
+$("closeModal").addEventListener("click", () => $("modal").classList.add("hidden"));
+$("modal").addEventListener("click", (e) => {
+  if (e.target.id === "modal") $("modal").classList.add("hidden");
+});
+
+if (state.user) {
+  enterApp();
+} else {
+  showPage("login");
+}
+
+  </script>
+</body>
+</html>
